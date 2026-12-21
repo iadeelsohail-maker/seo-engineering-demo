@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: { absolute: "What Age Should Kids Learn Coding? A Parent's Guide" },
   description:
     "Kids can start coding at 6 with Scratch, move to Python around 10 and add AI in their teens. A simple guide by age, with answers to common questions.",
+  alternates: { canonical: "/blog/what-age-should-kids-learn-coding" },
 };
 
 const faqs = [

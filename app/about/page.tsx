@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: { absolute: "About Pixelnest Academy" },
   description:
     "Who we are: live online coding and AI classes for kids, taught by instructors with computer science backgrounds, for students in 20+ countries.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

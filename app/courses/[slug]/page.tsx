@@ -17,6 +17,7 @@ export async function generateMetadata({
   return {
     title: `${course.name} (Ages ${course.ageRange})`,
     description: `${course.summary} ${course.lessons} live lessons, ${course.level.toLowerCase()} level.`,
+    alternates: { canonical: `/courses/${course.slug}` },
   };
 }
 
