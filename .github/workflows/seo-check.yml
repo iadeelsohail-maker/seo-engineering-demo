@@ -1,0 +1,43 @@
+name: SEO check
+
+# Runs on every pull request and on main. Builds the production site, serves
+# it, and fails the run if any SEO rule in scripts/seo-check.mjs breaks.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  seo-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Start the production server
+        run: |
+          npm start -- -p 3000 &
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:3000 && exit 0
+            sleep 1
+          done
+          echo "Server did not start" && exit 1
+
+      - name: Run SEO check
+        run: npm run seo:check -- http://localhost:3000
