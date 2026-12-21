@@ -12,5 +12,5 @@ export default async function LegacyCoursePage({
   const course = typeof id === "string" ? getCourseByLegacyId(id) : undefined;
   if (!course) notFound();
 
-  return <CourseDetails slug={course.slug} />;
+  return <CourseDetails course={course} />;
 }

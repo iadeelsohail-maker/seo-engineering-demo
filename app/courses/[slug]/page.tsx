@@ -24,7 +24,8 @@ export default async function CoursePage({
   params,
 }: PageProps<"/courses/[slug]">) {
   const { slug } = await params;
-  if (!getCourse(slug)) notFound();
+  const course = getCourse(slug);
+  if (!course) notFound();
 
-  return <CourseDetails slug={slug} />;
+  return <CourseDetails course={course} />;
 }

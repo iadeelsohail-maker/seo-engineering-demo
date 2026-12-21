@@ -1,21 +1,8 @@
-"use client";
+import type { Course } from "@/lib/courses";
 
-import { useEffect, useState } from "react";
-import { getCourse, type Course } from "@/lib/courses";
-
-// Loads course details only in the browser, after the page has rendered.
-export default function CourseDetails({ slug }: { slug: string }) {
-  const [course, setCourse] = useState<Course | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setCourse(getCourse(slug) ?? null), 300);
-    return () => clearTimeout(timer);
-  }, [slug]);
-
-  if (!course) {
-    return <p className="muted">Loading course...</p>;
-  }
-
+// Server component: the full course content is in the HTML response,
+// so crawlers and AI bots see it without running JavaScript.
+export default function CourseDetails({ course }: { course: Course }) {
   return (
     <div>
       <h1>{course.name}</h1>
