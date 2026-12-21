@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { courses } from "@/lib/courses";
 
 export const metadata: Metadata = {
@@ -10,14 +12,20 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <h1>Welcome</h1>
+      <p className="eyebrow">Welcome to Pixelnest Academy</p>
       <h1>Live coding and AI classes for kids</h1>
       <p>
         Small-group and 1:1 online classes in Scratch, Python and AI for ages 6
         to 17, taught by vetted computer science instructors.
       </p>
 
-      <img src="/hero.svg" width={640} height={240} />
+      <Image
+        src="/hero.svg"
+        width={640}
+        height={240}
+        alt="A child's first Python code on a laptop screen next to a game character"
+        preload
+      />
 
       <h2>Popular courses</h2>
       <div className="grid">
@@ -25,7 +33,7 @@ export default function Home() {
           <div className="card" key={c.slug}>
             <h3>{c.name}</h3>
             <p className="muted">Ages {c.ageRange}</p>
-            <a href={`/course?id=${c.legacyId}`}>Click here</a>
+            <Link href={`/courses/${c.slug}`}>View the {c.name} course</Link>
           </div>
         ))}
       </div>

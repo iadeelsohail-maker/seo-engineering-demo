@@ -15,9 +15,11 @@ export default function CoursesPage() {
       <div className="grid">
         {courses.map((c) => (
           <div className="card" key={c.slug}>
-            <h3>{c.name}</h3>
+            <h2 className="card-title">{c.name}</h2>
             <p>{c.summary}</p>
-            <Link href={`/courses/${c.slug}`}>Read more</Link>
+            <Link href={`/courses/${c.slug}`}>
+              See {c.name} lessons and outcomes
+            </Link>
           </div>
         ))}
       </div>
