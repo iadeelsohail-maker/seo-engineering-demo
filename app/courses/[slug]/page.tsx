@@ -1,9 +1,23 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseDetails from "@/components/CourseDetails";
 import { courses, getCourse } from "@/lib/courses";
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/courses/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const course = getCourse(slug);
+  if (!course) return {};
+
+  return {
+    title: `${course.name} (Ages ${course.ageRange})`,
+    description: `${course.summary} ${course.lessons} live lessons, ${course.level.toLowerCase()} level.`,
+  };
 }
 
 export default async function CoursePage({

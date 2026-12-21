@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { courses } from "@/lib/courses";
+
+export const metadata: Metadata = {
+  title: { absolute: "Coding & AI Classes for Kids Online | Pixelnest Academy" },
+  description:
+    "Live coding and AI classes for kids aged 6 to 17. Learn Scratch, Python and AI in 1:1 or small groups with vetted computer science teachers.",
+};
 
 export default function Home() {
   return (
