@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Coding Courses for Kids & Teens",
   description:
     "Compare our live online courses: Scratch for ages 6-9, Python for ages 10-14 and AI for ages 13-17. See lessons, levels and outcomes.",
+  alternates: { canonical: "/courses" },
 };
 
 export default function CoursesPage() {
