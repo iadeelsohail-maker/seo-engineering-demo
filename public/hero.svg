@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <rect width="640" height="240" rx="16" fill="#eef4ff"/>
+  <rect x="40" y="40" width="260" height="160" rx="10" fill="#1f3b73"/>
+  <text x="60" y="90" font-family="monospace" font-size="18" fill="#9fe2bf">print("Hello!")</text>
+  <text x="60" y="125" font-family="monospace" font-size="18" fill="#ffd27f">for i in range(3):</text>
+  <text x="80" y="160" font-family="monospace" font-size="18" fill="#ffffff">jump()</text>
+  <circle cx="440" cy="120" r="70" fill="#ffb84d"/>
+  <rect x="400" y="100" width="80" height="40" rx="8" fill="#1f3b73"/>
+</svg>
