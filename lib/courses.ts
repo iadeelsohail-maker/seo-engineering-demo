@@ -7,6 +7,7 @@ export type Course = {
   lessons: number;
   summary: string;
   outcomes: string[];
+  updatedAt: string;
 };
 
 export const courses: Course[] = [
@@ -24,6 +25,7 @@ export const courses: Course[] = [
       "Build three playable games",
       "Share a final project with family",
     ],
+    updatedAt: "2026-11-20",
   },
   {
     slug: "python-for-kids",
@@ -39,6 +41,7 @@ export const courses: Course[] = [
       "Build a quiz app and a simple Pygame game",
       "Read and fix error messages on their own",
     ],
+    updatedAt: "2026-12-01",
   },
   {
     slug: "ai-for-teens",
@@ -54,6 +57,7 @@ export const courses: Course[] = [
       "Train an image classifier",
       "Build a chatbot project with an AI API",
     ],
+    updatedAt: "2026-12-10",
   },
 ];
 
