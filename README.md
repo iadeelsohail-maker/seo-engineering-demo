@@ -15,7 +15,7 @@ Next.js (App Router), React, TypeScript
 | # | Issue | Why it matters | Fix PR |
 |---|---|---|---|
 | 1 | Every page uses the starter title "Create Next App" and the same description | Search engines and AI assistants can't tell pages apart, and snippets look broken | [#1](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/1) |
-| 2 | Two H1s on the home page; course pages have no H1 (titles are styled `div`s); image without alt text; "Click here" link text | Weak page structure and accessibility signals | _coming_ |
+| 2 | Two H1s on the home page; course pages have no H1 (titles are styled `div`s); image without alt text; "Click here" link text | Weak page structure and accessibility signals | [#2](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/2) |
 | 3 | Course details are loaded in the browser only. The server HTML says "Loading course..." | Crawlers and AI bots that don't run JavaScript see an empty page | _coming_ |
 | 4 | No `sitemap.xml` or `robots.txt`; no rules for AI crawlers | Slower discovery, and no control over AI crawler access | _coming_ |
 | 5 | Old URLs (`/course?id=python`) serve the same content as new URLs (`/courses/python-for-kids`); no canonical tags | Duplicate content splits ranking signals | _coming_ |

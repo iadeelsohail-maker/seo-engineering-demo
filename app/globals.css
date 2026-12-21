@@ -75,16 +75,15 @@ img {
   margin: 16px 0;
 }
 
-.title {
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 16px;
+.eyebrow {
+  font-weight: 600;
+  color: #2457c5;
+  margin-bottom: 4px;
 }
 
-.subtitle {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin: 24px 0 8px;
+.card-title {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
 }
 
 .muted {
