@@ -20,7 +20,7 @@ Next.js (App Router), React, TypeScript
 | 4 | No `sitemap.xml` or `robots.txt`; no rules for AI crawlers | Slower discovery, and no control over AI crawler access | [#4](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/4) |
 | 5 | Old URLs (`/course?id=python`) serve the same content as new URLs (`/courses/python-for-kids`); no canonical tags | Duplicate content splits ranking signals | [#5](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/5) |
 | 6 | No structured data | No rich results; AI systems have less to understand and cite | [#6](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/6) |
-| 7 | Nothing stops these problems from coming back | SEO regressions ship silently | _coming_ |
+| 7 | Nothing stops these problems from coming back | SEO regressions ship silently | [#7](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/7) |
 
 ## Run it locally
 
@@ -30,3 +30,15 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+
+## SEO check
+
+`scripts/seo-check.mjs` crawls a running build the way a non-JavaScript crawler would and fails if any rule breaks: titles and descriptions, one H1, image alt text, vague link text, content present in server HTML, canonicals, JSON-LD schema, robots.txt, sitemap.xml and legacy redirects. It runs on every pull request through GitHub Actions (`.github/workflows/seo-check.yml`).
+
+Run it locally:
+
+```bash
+npm run build
+npm start
+npm run seo:check -- http://localhost:3000
+```
