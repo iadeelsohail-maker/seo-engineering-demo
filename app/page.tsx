@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { courses } from "@/lib/courses";
+import { organizationSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: "Coding & AI Classes for Kids Online | Pixelnest Academy" },
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <JsonLd data={organizationSchema()} />
       <p className="eyebrow">Welcome to Pixelnest Academy</p>
       <h1>Live coding and AI classes for kids</h1>
       <p>

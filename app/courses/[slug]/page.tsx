@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CourseDetails from "@/components/CourseDetails";
+import JsonLd from "@/components/JsonLd";
+import { courseSchema } from "@/lib/schema";
 import { courses, getCourse } from "@/lib/courses";
 
 export function generateStaticParams() {
@@ -28,5 +30,10 @@ export default async function CoursePage({
   const course = getCourse(slug);
   if (!course) notFound();
 
-  return <CourseDetails course={course} />;
+  return (
+    <>
+      <JsonLd data={courseSchema(course)} />
+      <CourseDetails course={course} />
+    </>
+  );
 }

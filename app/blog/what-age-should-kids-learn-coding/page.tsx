@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { blogPostSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: { absolute: "What Age Should Kids Learn Coding? A Parent's Guide" },
@@ -25,6 +27,17 @@ const faqs = [
 export default function BlogPost() {
   return (
     <article>
+      {/* Built from the same faqs array as the visible FAQ section, so the
+          schema can never drift from what users see. */}
+      <JsonLd
+        data={blogPostSchema({
+          path: "/blog/what-age-should-kids-learn-coding",
+          headline: "What age should kids learn coding?",
+          description: String(metadata.description),
+          datePublished: "2026-12-02",
+          faqs,
+        })}
+      />
       <h1>What age should kids learn coding?</h1>
       <p className="muted">Published 2 December 2026</p>
       <p>

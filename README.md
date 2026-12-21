@@ -19,7 +19,7 @@ Next.js (App Router), React, TypeScript
 | 3 | Course details are loaded in the browser only. The server HTML says "Loading course..." | Crawlers and AI bots that don't run JavaScript see an empty page | [#3](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/3) |
 | 4 | No `sitemap.xml` or `robots.txt`; no rules for AI crawlers | Slower discovery, and no control over AI crawler access | [#4](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/4) |
 | 5 | Old URLs (`/course?id=python`) serve the same content as new URLs (`/courses/python-for-kids`); no canonical tags | Duplicate content splits ranking signals | [#5](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/5) |
-| 6 | No structured data | No rich results; AI systems have less to understand and cite | _coming_ |
+| 6 | No structured data | No rich results; AI systems have less to understand and cite | [#6](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/6) |
 | 7 | Nothing stops these problems from coming back | SEO regressions ship silently | _coming_ |
 
 ## Run it locally
