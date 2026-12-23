@@ -1,4 +1,5 @@
-import type { Course } from "@/lib/courses";
+import { authorPath, type Author } from "@/lib/authors";
+import { classFormat, type Course } from "@/lib/courses";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 // Stable @id values let every page point to the same organization entity
@@ -54,10 +55,20 @@ export function courseSchema(course: Course) {
         educationalLevel: course.level,
         typicalAgeRange: course.ageRange,
         teaches: course.outcomes,
+        audience: { "@type": "EducationalAudience", audienceType: course.audience },
+        coursePrerequisites: course.prerequisites,
         inLanguage: "en",
+        dateModified: course.updatedAt,
         hasCourseInstance: {
           "@type": "CourseInstance",
           courseMode: "Online",
+          // ISO 8601: one 60-minute lesson a week.
+          courseWorkload: `PT${classFormat.minutes}M`,
+          courseSchedule: {
+            "@type": "Schedule",
+            repeatFrequency: "P1W",
+            repeatCount: course.lessons,
+          },
         },
       },
       {
@@ -74,11 +85,28 @@ export function courseSchema(course: Course) {
 
 type Faq = { q: string; a: string };
 
+// The same author facts as the byline and the About page.
+export function personSchema(author: Author) {
+  return {
+    "@type": "Person",
+    "@id": `${absoluteUrl(authorPath(author.slug))}`,
+    name: author.name,
+    jobTitle: author.jobTitle,
+    description: author.bio,
+    knowsAbout: author.knowsAbout,
+    url: absoluteUrl(authorPath(author.slug)),
+    worksFor: orgRef(),
+  };
+}
+
 export function blogPostSchema(post: {
   path: string;
   headline: string;
   description: string;
   datePublished: string;
+  dateModified: string;
+  author: Author;
+  citations: string[];
   faqs: Faq[];
 }) {
   const url = absoluteUrl(post.path);
@@ -93,7 +121,9 @@ export function blogPostSchema(post: {
         url,
         mainEntityOfPage: url,
         datePublished: post.datePublished,
-        author: orgRef(),
+        dateModified: post.dateModified,
+        author: personSchema(post.author),
+        citation: post.citations,
         publisher: orgRef(),
         inLanguage: "en",
       },

@@ -18,6 +18,9 @@ const EXPECTED_SCHEMA = [
   { match: (p) => p.startsWith("/courses/"), types: ["Course", "BreadcrumbList"] },
   { match: (p) => p.startsWith("/blog/"), types: ["BlogPosting", "FAQPage"] },
 ];
+// GEO/AEO rules (PR #8): pages answer the questions people ask, and articles
+// show who wrote them and when they were last updated.
+const MIN_QUESTION_HEADINGS = [{ match: (p) => p.startsWith("/courses/"), min: 3 }];
 const LEGACY_REDIRECTS = [
   { from: "/course?id=python", status: 301, to: "/courses/python-for-kids" },
   { from: "/course?id=scratch", status: 301, to: "/courses/scratch-for-kids" },
@@ -175,10 +178,14 @@ for (const path of paths) {
 
   // 5. Structured data
   const types = [];
+  const nodes = [];
   for (const m of all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const data = JSON.parse(m[1]);
-      for (const node of data["@graph"] ?? [data]) types.push(node["@type"]);
+      for (const node of data["@graph"] ?? [data]) {
+        types.push(node["@type"]);
+        nodes.push(node);
+      }
     } catch {
       fail(path, "JSON-LD block is not valid JSON");
     }
@@ -187,7 +194,21 @@ for (const path of paths) {
     for (const t of rule.types) if (!types.includes(t)) fail(path, `missing ${t} schema`);
   }
 
-  rows.push({ path, title: title.length, desc: desc.length, h1s, words, canonical: canonicals.length, schema: types.join(", ") || "-" });
+  // 6. GEO/AEO: question headings with answers, named author, visible update date
+  const questionH2s = all(main, /<h2[^>]*>([\s\S]*?)<\/h2>/g).filter((m) => text(m[1]).endsWith("?")).length;
+  for (const rule of MIN_QUESTION_HEADINGS.filter((r) => r.match(path))) {
+    if (questionH2s < rule.min) fail(path, `${questionH2s} question H2s, expected at least ${rule.min}`);
+  }
+  const article = nodes.find((n) => n["@type"] === "BlogPosting");
+  if (article) {
+    if (article.author?.["@type"] !== "Person" || !article.author?.name)
+      fail(path, "BlogPosting author is not a named Person");
+    if (!article.dateModified) fail(path, "BlogPosting has no dateModified");
+    else if (!main.includes(`dateTime="${article.dateModified}"`))
+      fail(path, `dateModified ${article.dateModified} is not shown on the page`);
+  }
+
+  rows.push({ path, title: title.length, desc: desc.length, h1s, words, canonical: canonicals.length, questions: questionH2s, schema: types.join(", ") || "-" });
 }
 
 // ------------------------------- report -------------------------------
@@ -204,9 +225,9 @@ if (process.env.GITHUB_STEP_SUMMARY) {
   const md = [
     `## SEO check: ${failures.length === 0 ? "✅ passed" : `❌ ${failures.length} problem(s)`}`,
     "",
-    "| Page | Title chars | Description chars | H1s | Words | Canonicals | Schema |",
-    "|---|---|---|---|---|---|---|",
-    ...rows.map((r) => `| \`${r.path}\` | ${r.title} | ${r.desc} | ${r.h1s} | ${r.words} | ${r.canonical} | ${r.schema} |`),
+    "| Page | Title chars | Description chars | H1s | Words | Canonicals | Question H2s | Schema |",
+    "|---|---|---|---|---|---|---|---|",
+    ...rows.map((r) => `| \`${r.path}\` | ${r.title} | ${r.desc} | ${r.h1s} | ${r.words} | ${r.canonical} | ${r.questions} | ${r.schema} |`),
     "",
     ...failures.map((f) => `- ❌ \`${f.where}\`: ${f.msg}`),
   ].join("\n");
