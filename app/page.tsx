@@ -31,6 +31,15 @@ export default function Home() {
         preload
       />
 
+      <h2>What is Pixelnest Academy?</h2>
+      <p>
+        Pixelnest Academy is an online coding school for children and teens
+        aged 6 to 17. Students learn Scratch, Python and AI in live 60-minute
+        video classes, either 1:1 or in groups of up to 6, with instructors
+        who all have a computer science background. Courses run from 16 to 24
+        weekly lessons, and every lesson ends with a working project.
+      </p>
+
       <h2>Popular courses</h2>
       <div className="grid">
         {courses.map((c) => (

@@ -10,8 +10,8 @@ export const absoluteUrl = (path: string) =>
 // Pages that are not generated from data, with the date their content last
 // changed. Update the date when you change the page content.
 export const staticPages = [
-  { path: "/", lastModified: "2026-12-01" },
+  { path: "/", lastModified: "2026-12-23" },
   { path: "/courses", lastModified: "2026-12-01" },
-  { path: "/about", lastModified: "2026-11-15" },
-  { path: "/blog/what-age-should-kids-learn-coding", lastModified: "2026-12-02" },
+  { path: "/about", lastModified: "2026-12-23" },
+  { path: "/blog/what-age-should-kids-learn-coding", lastModified: "2026-12-23" },
 ];

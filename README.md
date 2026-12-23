@@ -22,6 +22,16 @@ Next.js (App Router), React, TypeScript
 | 6 | No structured data | No rich results; AI systems have less to understand and cite | [#6](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/6) |
 | 7 | Nothing stops these problems from coming back | SEO regressions ship silently | [#7](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/7) |
 
+## GEO / AEO audit (after the technical fixes)
+
+With the technical issues fixed, I ran a GEO audit with an AI-assisted checklist in Claude Code and fixed what it found: pages that didn't answer the questions parents ask, an article with no named author or update date, and no facts worth quoting on the About page.
+
+| # | Issue | Why it matters | Fix PR |
+|---|---|---|---|
+| 8 | GEO readiness 51/100: no self-contained answers, no question headings on course pages, anonymous article author, no update dates | AI answers quote pages that answer a question directly and show who wrote them and when | [#8](https://github.com/iadeelsohail-maker/seo-engineering-demo/pull/8) |
+
+Audit reports: [before](docs/geo-audit/before.md) (51/100) and [after](docs/geo-audit/after.md) (78/100).
+
 ## Run it locally
 
 ```bash
@@ -33,7 +43,7 @@ Open http://localhost:3000.
 
 ## SEO check
 
-`scripts/seo-check.mjs` crawls a running build the way a non-JavaScript crawler would and fails if any rule breaks: titles and descriptions, one H1, image alt text, vague link text, content present in server HTML, canonicals, JSON-LD schema, robots.txt, sitemap.xml and legacy redirects. It runs on every pull request through GitHub Actions (`.github/workflows/seo-check.yml`).
+`scripts/seo-check.mjs` crawls a running build the way a non-JavaScript crawler would and fails if any rule breaks: titles and descriptions, one H1, image alt text, vague link text, content present in server HTML, canonicals, JSON-LD schema, robots.txt, sitemap.xml and legacy redirects. Since PR #8 it also checks GEO rules: question headings on course pages, and a named author and visible update date on articles. It runs on every pull request through GitHub Actions (`.github/workflows/seo-check.yml`).
 
 Run it locally:
 
